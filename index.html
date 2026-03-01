@@ -4,22 +4,22 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title data-ar="جيم دايركشن — جدول التمارين" data-en="Gym Direction — Workout Plan">جيم دايركشن — جدول التمارين</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --bg-color: #f4f6f9;
-      --text-color: #2c3e50;
-      --primary: #e67e22; /* لون برتقالي حيوي للجيم */
-      --card-bg: #ffffff;
-      --muted: #7f8c8d;
-      --border-radius: 12px;
-      --transition: all 0.3s ease;
+      --bg-color: #0f172a; /* لون خلفية كحلي/أسود ليلي */
+      --card-bg: #1e293b; /* لون الكروت */
+      --text-color: #f8fafc;
+      --primary: #f97316; /* برتقالي رياضي ناري */
+      --primary-hover: #ea580c;
+      --muted: #94a3b8;
+      --border-radius: 16px;
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       --font-ar: 'Cairo', sans-serif;
       --font-en: 'Poppins', sans-serif;
     }
 
-    /* النسق الليلي للغة الإنجليزية (تعديل اختياري) */
     html[lang="en"] {
       font-family: var(--font-en);
     }
@@ -30,22 +30,24 @@
       background-color: var(--bg-color);
       color: var(--text-color);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     /* Header */
     .site-header {
-      background-color: var(--card-bg);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      background-color: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
       z-index: 100;
       padding: 15px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
     }
 
     .header-inner {
@@ -56,19 +58,28 @@
 
     .brand-link {
       text-decoration: none;
-      color: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .brand-link h1 {
       margin: 0;
       font-size: 1.5rem;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-link h1 span {
+      color: var(--primary);
     }
 
     .lang-toggle {
-      background: var(--bg-color);
-      border: 1px solid #ddd;
-      padding: 8px 16px;
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 6px 16px;
       border-radius: 20px;
       cursor: pointer;
       font-weight: 600;
@@ -78,16 +89,16 @@
     .lang-toggle:hover {
       background: var(--primary);
       color: white;
-      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(249, 115, 22, 0.4);
     }
 
     /* Days Navigation */
     .days-nav {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       overflow-x: auto;
-      padding: 20px 0;
-      margin-bottom: 20px;
+      padding: 30px 0 20px 0;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
     
@@ -97,40 +108,43 @@
 
     .day-btn {
       background: var(--card-bg);
-      border: 2px solid transparent;
-      padding: 10px 20px;
+      border: none;
+      color: var(--text-color);
+      padding: 12px 24px;
       border-radius: 30px;
       cursor: pointer;
       font-family: inherit;
       font-weight: 600;
       white-space: nowrap;
       transition: var(--transition);
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     }
 
     .day-btn:hover {
-      border-color: var(--primary);
+      background: #2dd4bf; /* لون تفاعلي عند المرور */
+      color: #0f172a;
+      transform: translateY(-2px);
     }
 
     .day-btn.active {
       background: var(--primary);
       color: white;
-      box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
     }
 
-    /* Day Section */
+    /* Day Section Animations */
     .day-section {
       display: none;
-      animation: fadeIn 0.4s ease-in-out;
     }
 
     .day-section.active {
       display: block;
+      animation: fadeIn 0.6s ease-out forwards;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .day-header {
@@ -139,60 +153,104 @@
     }
 
     .day-title {
-      font-size: 2rem;
-      margin: 0 0 10px 0;
-      color: var(--primary);
+      font-size: 2.2rem;
+      margin: 0 0 5px 0;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
 
     .day-desc {
-      color: var(--muted);
+      color: var(--primary);
       margin: 0;
       font-size: 1.1rem;
+      font-weight: 600;
     }
 
     /* Grid & Cards */
     .ex-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
     }
 
     .exercise-card {
       background: var(--card-bg);
       border-radius: var(--border-radius);
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+      overflow: hidden;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
       transition: var(--transition);
-      border: 1px solid #eee;
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      /* أنيميشن متدرج للكروت */
+      opacity: 0;
+      animation: cardAppear 0.5s forwards;
     }
 
+    @keyframes cardAppear {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* تأخير ظهور الكروت لعمل تأثير جميل */
+    .ex-grid article:nth-child(1) { animation-delay: 0.1s; }
+    .ex-grid article:nth-child(2) { animation-delay: 0.2s; }
+    .ex-grid article:nth-child(3) { animation-delay: 0.3s; }
+    .ex-grid article:nth-child(4) { animation-delay: 0.4s; }
+    .ex-grid article:nth-child(5) { animation-delay: 0.5s; }
+    .ex-grid article:nth-child(6) { animation-delay: 0.6s; }
+
     .exercise-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      transform: translateY(-10px);
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);
       border-color: var(--primary);
     }
 
-    .ex-icon {
-      font-size: 3rem;
-      margin-bottom: 15px;
-      display: inline-block;
+    .card-img {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .card-img::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(30, 41, 59, 1) 100%);
+    }
+
+    .exercise-card:hover .card-img img {
+      transform: scale(1.15);
+    }
+
+    .card-content {
+      padding: 20px;
+      text-align: center;
     }
 
     .exercise-card h3 {
       margin: 0 0 10px 0;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
+      font-weight: 700;
     }
 
     .muted {
-      color: var(--muted);
-      font-size: 0.9rem;
+      color: #cbd5e1;
+      font-size: 0.95rem;
       margin: 0;
-      background: var(--bg-color);
-      padding: 5px 10px;
+      background: rgba(255,255,255,0.05);
+      padding: 6px 12px;
       border-radius: 8px;
       display: inline-block;
+      border: 1px solid rgba(255,255,255,0.1);
     }
 
     .sub {
@@ -200,21 +258,25 @@
       display: inline-block;
       padding-bottom: 5px;
       margin-bottom: 20px;
+      font-size: 1.5rem;
     }
 
     /* Rest Card */
     .rest-card {
-      background: #e1f5fe;
-      border: 2px dashed #03a9f4;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 2px dashed var(--primary);
       border-radius: var(--border-radius);
-      padding: 40px 20px;
+      padding: 50px 20px;
       text-align: center;
       margin-top: 20px;
+      animation: fadeIn 0.8s ease;
     }
 
-    .rest-icon {
-      font-size: 4rem;
+    .rest-card img {
+      width: 150px;
+      border-radius: 50%;
       margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
     }
   </style>
 </head>
@@ -223,10 +285,10 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <a href="#" class="brand-link"><h1 data-ar="جيم دايركشن" data-en="Gym Direction">جيم دايركشن</h1></a>
+        <a href="#" class="brand-link"><h1 data-ar="جيم <span>دايركشن</span>" data-en="Gym <span>Direction</span>">جيم <span>دايركشن</span></h1></a>
       </div>
       <div class="header-actions">
-        <button id="langToggle" class="lang-toggle" onclick="toggleLanguage()">🌍 English</button>
+        <button id="langToggle" class="lang-toggle" onclick="toggleLanguage()">English</button>
       </div>
     </div>
   </header>
@@ -237,7 +299,7 @@
       <button class="day-btn active" onclick="showDay('saturday')" data-ar="السبت" data-en="Saturday">السبت</button>
       <button class="day-btn" onclick="showDay('sunday')" data-ar="الأحد" data-en="Sunday">الأحد</button>
       <button class="day-btn" onclick="showDay('monday')" data-ar="الاثنين" data-en="Monday">الاثنين</button>
-      <button class="day-btn" onclick="showDay('tuesday')" data-ar="الثلاثاء" data-en="Tuesday">الثلاثاء</button>
+      <button class="day-btn" onclick="showDay('tuesday')" data-ar="الثلاثاء (راحة)" data-en="Tuesday (Rest)">الثلاثاء (راحة)</button>
       <button class="day-btn" onclick="showDay('wednesday')" data-ar="الأربعاء" data-en="Wednesday">الأربعاء</button>
       <button class="day-btn" onclick="showDay('thursday')" data-ar="الخميس" data-en="Thursday">الخميس</button>
     </nav>
@@ -245,38 +307,50 @@
     <section id="saturday" class="day-section active">
       <header class="day-header">
         <h2 class="day-title" data-ar="السبت — صدر وتراي" data-en="Saturday — Chest & Triceps">السبت — صدر وتراي</h2>
-        <p class="day-desc" data-ar="تركيز على الصدر والتراي" data-en="Focus on chest & triceps">تركيز على الصدر والتراي</p>
+        <p class="day-desc" data-ar="يوم الدفع والقوة" data-en="Push & Power Day">يوم الدفع والقوة</p>
       </header>
       <div class="ex-grid">
         <article class="exercise-card">
-          <span class="ex-icon">🏋️‍♂️</span>
-          <h3 data-ar="تجميع بالدامبل مسطح" data-en="Flat Dumbbell Bench Press">تجميع بالدامبل مسطح</h3>
-          <p class="muted" data-ar="العدة: 4×8–12 | عضلة: صدر" data-en="Sets: 4×8–12 | Muscle: Chest">العدة: 4×8–12 | عضلة: صدر</p>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&q=80" alt="Chest" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="تجميع بالدامبل مسطح" data-en="Flat Dumbbell Bench Press">تجميع بالدامبل مسطح</h3>
+            <p class="muted" data-ar="العدة: 4×8–12" data-en="Sets: 4×8–12">العدة: 4×8–12</p>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🏋️‍♂️</span>
-          <h3 data-ar="بار عالي" data-en="Incline Barbell Press">بار عالي</h3>
-          <p class="muted" data-ar="العدة: 4×8–12" data-en="Sets: 4×8–12">العدة: 4×8–12</p>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=80" alt="Incline" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="بار عالي" data-en="Incline Barbell Press">بار عالي</h3>
+            <p class="muted" data-ar="العدة: 4×8–12" data-en="Sets: 4×8–12">العدة: 4×8–12</p>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">⚙️</span>
-          <h3 data-ar="كيبول من فوق" data-en="Cable Crossover">كيبول من فوق</h3>
-          <p class="muted" data-ar="العدة: 3×12–15" data-en="Sets: 3×12–15">العدة: 3×12–15</p>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80" alt="Cable" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="كيبول من فوق" data-en="Cable Crossover">كيبول من فوق</h3>
+            <p class="muted" data-ar="العدة: 3×12–15" data-en="Sets: 3×12–15">العدة: 3×12–15</p>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🦋</span>
-          <h3 data-ar="فراشة" data-en="Pec Deck">فراشة</h3>
-          <p class="muted" data-ar="العدة: 3×12–15" data-en="Sets: 3×12–15">العدة: 3×12–15</p>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&q=80" alt="Pec Deck" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="فراشة" data-en="Pec Deck">فراشة</h3>
+            <p class="muted" data-ar="العدة: 3×12–15" data-en="Sets: 3×12–15">العدة: 3×12–15</p>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">💪</span>
-          <h3 data-ar="مسطرة زجزاج تراي ضيق" data-en="Close Grip EZ Bar">مسطرة زجزاج تراي ضيق</h3>
-          <p class="muted" data-ar="العدة: 3×8–12" data-en="Sets: 3×8–12">العدة: 3×8–12</p>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1581009137042-c552e485697a?w=500&q=80" alt="Triceps" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="مسطرة زجزاج تراي ضيق" data-en="Close Grip EZ Bar">مسطرة زجزاج تراي ضيق</h3>
+            <p class="muted" data-ar="العدة: 3×8–12" data-en="Sets: 3×8–12">العدة: 3×8–12</p>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🪢</span>
-          <h3 data-ar="حبل تراي" data-en="Triceps Rope Pushdown">حبل تراي</h3>
-          <p class="muted" data-ar="العدة: 3×12–15" data-en="Sets: 3×12–15">العدة: 3×12–15</p>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1534438097544-ad21389e13e1?w=500&q=80" alt="Rope" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="حبل تراي" data-en="Triceps Rope Pushdown">حبل تراي</h3>
+            <p class="muted" data-ar="العدة: 3×12–15" data-en="Sets: 3×12–15">العدة: 3×12–15</p>
+          </div>
         </article>
       </div>
     </section>
@@ -284,32 +358,44 @@
     <section id="sunday" class="day-section">
       <header class="day-header">
         <h2 class="day-title" data-ar="الأحد — ظهر وبايسبس" data-en="Sunday — Back & Biceps">الأحد — ظهر وبايسبس</h2>
-        <p class="day-desc" data-ar="تركيز على الظهر والبايسبس" data-en="Focus on back & biceps">تركيز على الظهر والبايسپس</p>
+        <p class="day-desc" data-ar="يوم السحب المتين" data-en="Pull & Thickness Day">يوم السحب المتين</p>
       </header>
       <div class="ex-grid">
         <article class="exercise-card">
-          <span class="ex-icon">🔙</span>
-          <h3 data-ar="سحب أمامي عالي" data-en="Lat Pulldown">سحب أمامي عالي</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1603287681836-b174ce5074c2?w=500&q=80" alt="Lat Pulldown" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="سحب أمامي عالي" data-en="Lat Pulldown">سحب أمامي عالي</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🚣‍♂️</span>
-          <h3 data-ar="سحب أرضي بالمثلث" data-en="Seated Row (V-Grip)">سحب أرضي بالمثلث</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1526506441334-77a80b61a46b?w=500&q=80" alt="Row" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="سحب أرضي بالمثلث" data-en="Seated Row (V-Grip)">سحب أرضي بالمثلث</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">⚙️</span>
-          <h3 data-ar="مسطرة على الكابل معكوس" data-en="Reverse Cable Curl">مسطرة على الكابل معكوس</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80" alt="Cable" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="مسطرة على الكابل معكوس" data-en="Reverse Cable Curl">مسطرة على الكابل معكوس</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">💺</span>
-          <h3 data-ar="قطانية على الجهاز" data-en="Machine Pullover">قطانية على الجهاز</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=80" alt="Pullover" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="قطانية على الجهاز" data-en="Machine Pullover">قطانية على الجهاز</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">💪</span>
-          <h3 data-ar="تبادل دامبل باي" data-en="Alternating Dumbbell Curl">تبادل دامبل باي</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1581009137042-c552e485697a?w=500&q=80" alt="Biceps" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="تبادل دامبل باي" data-en="Alternating Dumbbell Curl">تبادل دامبل باي</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🔨</span>
-          <h3 data-ar="هامر دامبل" data-en="Hammer Curl">هامر دامبل</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&q=80" alt="Hammer" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="هامر دامبل" data-en="Hammer Curl">هامر دامبل</h3>
+          </div>
         </article>
       </div>
     </section>
@@ -317,28 +403,43 @@
     <section id="monday" class="day-section">
       <header class="day-header">
         <h2 class="day-title" data-ar="الاثنين — أرجل" data-en="Monday — Legs">الاثنين — أرجل</h2>
-        <p class="day-desc" data-ar="تركيز على الأرجل والساق" data-en="Focus on legs & calves">تركيز على الأرجل والساق</p>
+        <p class="day-desc" data-ar="لا تفوت يوم الرجل أبداً!" data-en="Never skip leg day!">لا تفوت يوم الرجل أبداً!</p>
       </header>
       <div class="ex-grid">
         <article class="exercise-card">
-          <span class="ex-icon">🦵</span>
-          <h3 data-ar="سكوات 4×12" data-en="Squat 4×12">سكوات 4×12</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?w=500&q=80" alt="Squat" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="سكوات" data-en="Squat">سكوات</h3>
+            <p class="muted">4 × 12</p>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🦵</span>
-          <h3 data-ar="جهاز أمامي 4×12" data-en="Leg Extension 4×12">جهاز أمامي 4×12</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500&q=80" alt="Leg Extension" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="جهاز أمامي" data-en="Leg Extension">جهاز أمامي</h3>
+            <p class="muted">4 × 12</p>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🦵</span>
-          <h3 data-ar="جهاز خلفي 4×12" data-en="Leg Curl 4×12">جهاز خلفي 4×12</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1584466977710-1ce3f395b282?w=500&q=80" alt="Leg Curl" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="جهاز خلفي" data-en="Leg Curl">جهاز خلفي</h3>
+            <p class="muted">4 × 12</p>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🦵</span>
-          <h3 data-ar="مكبس خلفي 4×12" data-en="Leg Press 4×12">مكبس خلفي 4×12</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=80" alt="Leg Press" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="مكبس خلفي" data-en="Leg Press">مكبس خلفي</h3>
+            <p class="muted">4 × 12</p>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🦶</span>
-          <h3 data-ar="سمانة هاك سكوات" data-en="Calf Raise Hack Squat">سمانة هاك سكوات</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=500&q=80" alt="Calves" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="سمانة هاك سكوات" data-en="Calf Raise Hack Squat">سمانة هاك سكوات</h3>
+            <p class="muted">4 × 15</p>
+          </div>
         </article>
       </div>
     </section>
@@ -346,39 +447,50 @@
     <section id="tuesday" class="day-section">
       <header class="day-header">
         <h2 class="day-title" data-ar="الثلاثاء — يوم راحة" data-en="Tuesday — Rest Day">الثلاثاء — يوم راحة</h2>
-        <p class="day-desc" data-ar="يوم راحة واستشفاء" data-en="Recovery & Mobility Day">يوم راحة واستشفاء</p>
+        <p class="day-desc" data-ar="الاستشفاء هو وقت بناء العضلات" data-en="Muscles grow while you rest">الاستشفاء هو وقت بناء العضلات</p>
       </header>
       <div class="rest-card">
-        <div class="rest-icon">🧘‍♂️😴</div>
-        <p data-ar="قُم بالجري الخفيف، تمارين مرونة أو سباحة قصيرة. الاسترجاع مهم جداً لنمو العضلات." data-en="Do light cardio, mobility work or short swim. Recovery matters.">قُم بالجري الخفيف، تمارين مرونة أو سباحة قصيرة. استرجاع مهم.</p>
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=80" alt="Rest and Recover">
+        <h3 style="font-size: 1.8rem; margin: 10px 0;" data-ar="خذ وقتك للتعافي!" data-en="Take your time to recover!">خذ وقتك للتعافي!</h3>
+        <p data-ar="قُم بتمارين الإطالة، احصل على نوم كافي، وتناول بروتينك." data-en="Do some stretching, get enough sleep, and hit your protein goals.">قُم بتمارين الإطالة، احصل على نوم كافي، وتناول بروتينك.</p>
       </div>
     </section>
 
     <section id="wednesday" class="day-section">
       <header class="day-header">
         <h2 class="day-title" data-ar="الأربعاء — أكتاف" data-en="Wednesday — Shoulders">الأربعاء — أكتاف</h2>
-        <p class="day-desc" data-ar="تمارين أكتاف متوازنة" data-en="Balanced shoulder session">تمارين أكتاف متوازنة</p>
+        <p class="day-desc" data-ar="أكتاف ثلاثية الأبعاد 3D" data-en="Build 3D Shoulders">أكتاف ثلاثية الأبعاد 3D</p>
       </header>
       <div class="ex-grid">
         <article class="exercise-card">
-          <span class="ex-icon">🧗‍♂️</span>
-          <h3 data-ar="حبل من تحت" data-en="Low Cable Raise">حبل من تحت</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80" alt="Cable" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="حبل من تحت" data-en="Low Cable Raise">حبل من تحت</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🦅</span>
-          <h3 data-ar="رفرفة جانبي" data-en="Lateral Raise">رفرفة جانبي</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=80" alt="Lateral Raise" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="رفرفة جانبي" data-en="Lateral Raise">رفرفة جانبي</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🏋️‍♂️</span>
-          <h3 data-ar="تجميع دامبل" data-en="Dumbbell Press">تجميع دامبل</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80" alt="Dumbbell Press" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="تجميع دامبل" data-en="Dumbbell Press">تجميع دامبل</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🤷‍♂️</span>
-          <h3 data-ar="ترابيس T-Bar" data-en="T-Bar Shrugs">ترابيس T-Bar</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1603287681836-b174ce5074c2?w=500&q=80" alt="T-Bar" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="ترابيس T-Bar" data-en="T-Bar Shrugs">ترابيس T-Bar</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🎯</span>
-          <h3 data-ar="كتف خلفي جهاز" data-en="Rear Delt Machine">كتف خلفي جهاز</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1581009137042-c552e485697a?w=500&q=80" alt="Rear Delt" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="كتف خلفي جهاز" data-en="Rear Delt Machine">كتف خلفي جهاز</h3>
+          </div>
         </article>
       </div>
     </section>
@@ -386,38 +498,50 @@
     <section id="thursday" class="day-section">
       <header class="day-header">
         <h2 class="day-title" data-ar="الخميس — أذرع" data-en="Thursday — Arms">الخميس — أذرع</h2>
-        <p class="day-desc" data-ar="بايسبس وتراي" data-en="Biceps & Triceps">بايسبس وتراي</p>
+        <p class="day-desc" data-ar="يوم البامب (بايسبس وترايسبس)" data-en="Arm Pump Day (Biceps & Triceps)">يوم البامب (بايسبس وترايسبس)</p>
       </header>
       
-      <h3 class="sub" data-ar="بايسبس" data-en="Biceps">بايسبس</h3>
+      <h3 class="sub" data-ar="بايسبس (Biceps)" data-en="Biceps">بايسبس (Biceps)</h3>
       <div class="ex-grid">
         <article class="exercise-card">
-          <span class="ex-icon">💪</span>
-          <h3 data-ar="كرسي ارتكاز بالبار" data-en="Preacher Curl">كرسي ارتكاز بالبار</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1581009137042-c552e485697a?w=500&q=80" alt="Biceps" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="كرسي ارتكاز بالبار" data-en="Preacher Curl">كرسي ارتكاز بالبار</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🪢</span>
-          <h3 data-ar="هامر بالحبل كابل" data-en="Cable Hammer Curl">هامر بالحبل كابل</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1534438097544-ad21389e13e1?w=500&q=80" alt="Cable Hammer" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="هامر بالحبل كابل" data-en="Cable Hammer Curl">هامر بالحبل كابل</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">💪</span>
-          <h3 data-ar="تبادل دامبل جالس" data-en="Seated Dumbbell Curl">تبادل دامبل جالس</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&q=80" alt="Dumbbell Curl" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="تبادل دامبل جالس" data-en="Seated Dumbbell Curl">تبادل دامبل جالس</h3>
+          </div>
         </article>
       </div>
 
-      <h3 class="sub" data-ar="ترايسبس" data-en="Triceps">ترايسبس</h3>
+      <h3 class="sub" data-ar="ترايسبس (Triceps)" data-en="Triceps">ترايسبس (Triceps)</h3>
       <div class="ex-grid">
         <article class="exercise-card">
-          <span class="ex-icon">🪢</span>
-          <h3 data-ar="حبل من تحت" data-en="Triceps Rope Pushdown">حبل من تحت</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80" alt="Triceps Rope" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="حبل من تحت" data-en="Triceps Rope Pushdown">حبل من تحت</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">〰️</span>
-          <h3 data-ar="مسطرة زجزاج ضيق" data-en="Close Grip EZ">مسطرة زجزاج ضيق</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&q=80" alt="Close Grip" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="مسطرة زجزاج ضيق" data-en="Close Grip EZ">مسطرة زجزاج ضيق</h3>
+          </div>
         </article>
         <article class="exercise-card">
-          <span class="ex-icon">🐎</span>
-          <h3 data-ar="كيك باك كابل" data-en="Cable Kickback">كيك باك كابل</h3>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=80" alt="Kickback" loading="lazy"></div>
+          <div class="card-content">
+            <h3 data-ar="كيك باك كابل" data-en="Cable Kickback">كيك باك كابل</h3>
+          </div>
         </article>
       </div>
     </section>
@@ -425,23 +549,21 @@
   </main>
 
   <script>
-    // التحكم في التنقل بين الأيام
+    // التحكم في التنقل بين الأيام مع ريستارت للأنيميشن
     function showDay(dayId) {
-      // إخفاء كل الأقسام
       document.querySelectorAll('.day-section').forEach(section => {
         section.classList.remove('active');
       });
-      // إزالة حالة النشاط من كل الأزرار
       document.querySelectorAll('.day-btn').forEach(btn => {
         btn.classList.remove('active');
       });
       
-      // تفعيل القسم والزر المطلوب
-      document.getElementById(dayId).classList.add('active');
+      const activeSection = document.getElementById(dayId);
+      activeSection.classList.add('active');
       event.currentTarget.classList.add('active');
     }
 
-    // التحكم في تغيير اللغة (العربية/الإنجليزية)
+    // التحكم في اللغة
     let currentLang = 'ar';
     function toggleLanguage() {
       currentLang = currentLang === 'ar' ? 'en' : 'ar';
@@ -449,12 +571,21 @@
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
       
       const btn = document.getElementById('langToggle');
-      btn.innerText = currentLang === 'ar' ? '🌍 English' : '🌍 عربي';
+      btn.innerText = currentLang === 'ar' ? 'English' : 'عربي';
 
-      // تحديث النصوص بناءً على الـ data attributes
       const elementsToTranslate = document.querySelectorAll('[data-ar][data-en]');
       elementsToTranslate.forEach(el => {
-        el.innerText = el.getAttribute(`data-${currentLang}`);
+        if(el.tagName.toLowerCase() === 'h1' && el.querySelector('span')) {
+            // معالجة خاصة للوجو عشان نحتفظ بالـ span الملون
+            const parts = el.getAttribute(`data-${currentLang}`).split('<span>');
+            if(parts.length > 1) {
+                el.innerHTML = parts[0] + '<span>' + parts[1];
+            } else {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            }
+        } else {
+            el.innerHTML = el.getAttribute(`data-${currentLang}`);
+        }
       });
     }
   </script>
